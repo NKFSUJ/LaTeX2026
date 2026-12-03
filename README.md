@@ -1,8 +1,6 @@
 # Warsztaty LaTeXa 2026
 
-**4-5 grudnia 2026**
-
-### Piątek, 12 grudnia
+### Piątek, 4 grudnia
 
 Rejestracja 15:30
 
@@ -14,7 +12,7 @@ Pizza 🍕🍕🍕 19:00
 
 Tabele 19:45 (Dawid Zapolski)
 
-### Sobota, 13 grudnia
+### Sobota, 5 grudnia
 
 Rejestracja 9:00
 
