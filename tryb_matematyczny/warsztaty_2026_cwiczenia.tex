@@ -1,0 +1,268 @@
+\documentclass{article}
+
+% =============== Ćwiczenie 1 ==============
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{physics}
+\usepackage{siunitx}
+\usepackage{polski}
+\usepackage{hyperref}
+\RenewCommandCopy{\qty}{\SI}
+\title{Warsztaty \LaTeX 2026 -- tryb matematyczny -- ćwiczenia}
+\author{Dominik Piasecki}
+\begin{document}
+\maketitle
+\newpage
+\section{Ćwiczenie 1}
+\vspace*{\fill}
+\centering
+\Huge
+
+%=================== Ćwiczenie 1 ====================
+
+Równanie w trybie inline wygląda tak: $|x+1| + |x-1| < 7$. Do równania \eqref{rów:distributivity} można odwołać się w tekście.
+\begin{equation}
+    (a + b) c = ac + bc
+    \label{rów:distributivity}
+\end{equation}
+
+%=================== =========== ====================
+
+
+
+
+\vspace*{\fill}
+\newpage
+\section{Ćwiczenie 2}
+\vspace*{\fill}
+\centering
+\Huge
+
+%=================== Ćwiczenie 2 ====================
+
+\begin{equation}
+    [T_i, T_j] = i f_{ij}{}^k T_k
+\end{equation}
+
+%=================== =========== ====================
+
+
+
+
+\vspace*{\fill}
+\newpage
+\section{Ćwiczenie 3}
+\vspace*{\fill}
+\centering
+\Huge
+
+%=================== Ćwiczenie 3 ====================
+
+\begin{equation}
+    \frac{\frac{a}{2} + \frac{b}{2}}{2} + 
+    c\left( \frac{1}{8a} \right)
+\end{equation}
+
+
+
+\begin{equation}
+    x_1 = \frac{-b -(b^2 - 4ac)^\frac{1}{2}}{2}
+\end{equation}
+
+%=================== =========== ====================
+
+
+
+
+\vspace*{\fill}
+\newpage
+\section{Ćwiczenie 4}
+\vspace*{\fill}
+\centering
+\begin{huge}
+    
+%=================== Ćwiczenie 4 ====================
+    
+    \begin{equation}
+    \varepsilon_{ijk} \varepsilon_{klm} = 
+    \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}
+\end{equation}
+
+
+
+\begin{equation}
+    \sin ^2 (\varphi) + \cos^2 (\varphi) = 1
+\end{equation}
+
+
+
+\begin{equation}
+    \Lambda^\mu{}_\alpha\Lambda_\mu{}^\beta = \delta_\alpha^\beta \Rightarrow \frac{\Delta \omega^{\alpha\beta}}{\Delta \omega^{\beta\alpha}} = -1
+\end{equation}
+
+%=================== =========== ====================
+
+
+
+
+\end{huge}
+\vspace*{\fill}
+\newpage
+\section{Ćwiczenie 6}
+\vspace*{\fill}
+\centering
+\begin{huge}
+    
+%=================== Ćwiczenie 6 ====================
+    
+\begin{equation}
+    e^x  = \sum_{k=0}^\infty \frac{1}{k!}x^k
+\end{equation}
+
+\begin{equation}
+    \gamma = \lim_{n \rightarrow \infty} 
+    \left( 
+        \sum_{k=1}^{n} \frac{1}{k} - \ln n 
+    \right) = 
+    \int_0^\infty
+    \left(
+        \frac{1}{|x|} - \frac{1}{x}
+    \right)dx
+\end{equation}
+
+%=================== =========== ====================
+
+
+
+
+\end{huge}
+\vspace*{\fill}
+\newpage
+\section{Ćwiczenie 6}
+\vspace*{\fill}
+\centering
+\begin{huge}
+    
+%=================== Ćwiczenie 6 ====================
+    
+\begin{equation}
+    \det
+    \mqty(a&b\\c&d)
+    = ad - bc
+    \label{wyznacznik}
+\end{equation}
+
+
+
+\begin{equation}
+    \mqty(
+        \ket h _0\\
+        \ket v _0\\
+    ) = 
+    \mqty(
+        \cos \theta & -\sin \theta \\
+        \sin \theta & \cos \theta \\)
+    \mqty(
+        \ket h _\theta\\
+        \ket v _\theta\\
+    ).
+    \label{row:transformacja_fotonu_baza_zero}
+\end{equation}
+
+
+\begin{equation}
+\ket{\psi} = \frac{1}{\sqrt{2}}
+    (
+    \ket{h}\ket{h}+\ket{v}\ket{v}
+    ) 
+\in \mathcal{H\otimes H}
+\end{equation}
+
+%=================== =========== ====================
+
+
+
+
+\end{huge}
+\vspace*{\fill}
+\newpage
+\section{Dodatek -- import z Mathematica}
+\vspace*{\fill}
+\centering
+\begin{large}
+    
+%=================== Import Mathematica ====================
+    \begin{equation*}
+    \left(  
+    \begin{array}{cc}
+    -\frac{-\frac{u v}{f_1}+u+v}{f_2}-\frac{v}{f_1}+1 & \frac{-f_2 v
+    (d+u)+f_1 \left(f_2 (d+u+v)-d (u+v)\right)+d u v}{f_1 f_2} \\
+    -\frac{f_1+f_2-u}{f_1 f_2} & \frac{-f_2 (d+u)+f_1
+    \left(f_2-d\right)+d u}{f_1 f_2} \\
+    \end{array}
+    \right) = 
+    \end{equation*}
+
+    \begin{equation*}
+    \left\{\left(
+    \begin{array}{cc}
+    1 & v \\
+    0 & 1 \\
+    \end{array}
+    \right),\left(
+    \begin{array}{cc}
+    1 & 0 \\
+    -\frac{1}{f_1} & 1 \\
+    \end{array}
+    \right),\left(
+    \begin{array}{cc}
+    1 & u \\
+    0 & 1 \\
+    \end{array}
+    \right),\left(
+    \begin{array}{cc}
+    1 & 0 \\
+    -\frac{1}{f_2} & 1 \\
+    \end{array}
+    \right),\left(
+    \begin{array}{cc}
+    1 & d \\
+    0 & 1 \\
+    \end{array}
+    \right)\right\}
+    \end{equation*}
+
+
+%=================== =========== ====================
+
+
+
+
+\end{large}
+\vspace*{\fill}
+\newpage
+\section{Ćwiczenie 7}
+\vspace*{\fill}
+\centering
+\begin{huge}
+    
+%=================== Ćwiczenie 7 ====================
+    
+\begin{align*}
+    \mathcal{L}_\text{total} &= T - U\\
+    T &= \frac{1}{2}ml^2 \dot{\varphi} ^2 + \frac{1}{2}(M + m)\dot x^2 \\
+    U &= \underbrace{- ml\cos (\varphi)}_\text{zależne od kąta} 
+    + \frac{1}{2}mx^2\\
+    \label{}
+\end{align*}
+
+%=================== =========== ====================
+
+
+
+
+\end{huge}
+\vspace*{\fill}
+\newpage
+\end{document}
+
+

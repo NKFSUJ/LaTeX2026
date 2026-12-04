@@ -1,0 +1,1163 @@
+\documentclass{beamer}
+\usetheme{moloch}
+\setbeamertemplate{page number in head/foot}[totalframenumber]
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{section page}[progressbar]
+\setbeamertemplate{title}[plain]
+\usepackage{physics}
+\usepackage{graphicx} % Required for inserting images
+% \usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{polski}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{verbatim}
+\usepackage{multirow}
+\usepackage{polski}
+\usepackage{chemfig}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{verbatim}
+\usepackage{colortbl} % kolorowanie kolumn w tabeli
+\usepackage{siunitx}
+\RenewCommandCopy{\qty}{\SI}
+
+% ========= Colors settings =========
+% \setbeamercolor{palette primary}{bg=%GreenYellow!80!Dandelion
+% Sepia, fg=white!30!PineGreen}
+% \setbeamercolor{palette secondary}{fg=blue,bg=green}
+% \setbeamercolor{alerted text}{fg=OliveGreen}
+% \setbeamercolor{background canvas}{bg=white!90!YellowGreen}
+% \setbeamercolor{normal text}{fg=Black}
+% \setbeamercolor{frametitle}{%fg=ForestGreen!70!Bittersweet
+% fg=Goldenrod!15!white}
+% \setbeamercolor{title}{fg=BlueViolet}
+
+
+\newcommand{\textoperatorname}[1]{%
+  \operatorname{\textnormal{#1}}%
+}%niby polskie znaki w trybie matematycznym
+% ------------- Creating a new block template ----------
+\makeatletter
+\def\th@newblock{%
+  \normalfont 
+  \def\inserttheoremblockenv{exampleblock}}
+\theoremstyle{newblock}
+\newtheorem{exercise}[theorem]{Ćwiczenie}
+\makeatother
+%-----------------Scaling inside math mode (bigger symbols) -----------------
+% \NewEnviron{HUGE}{% 
+%     \scalebox{1.7}{$\BODY$} 
+% }
+%---------------numbering equations in align*----------(one number to whole block)
+\newcommand\numberthis{\addtocounter{equation}{1}\tag{\theequation}}
+\newcounter{cwiczenia}
+\newcommand\showmycounter{\addtocounter{cwiczenia}{1}\thecwiczenia}
+
+
+
+\title[short title]{Tryb matematyczny}
+\subtitle{Warsztaty \LaTeX \ 2026}
+\author{Dominik Piasecki}
+\date{$\backslash$today}
+
+\begin{document}
+\begin{frame}
+    \titlepage
+\end{frame}
+\begin{frame}{Github}
+    \large 
+    \centering
+    https://github.com/NKFSUJ/LaTeX2026
+    
+    \vspace{0.5 cm}
+    \includegraphics[width = 0.3\linewidth]{qr_git.png}
+\end{frame}
+\begin{frame}{Plan}
+    \tableofcontents[sections = {1-3}]
+\end{frame}
+
+\begin{frame}{Plan c.d.}
+    \tableofcontents[sections = {4,5}]
+\end{frame}
+
+\section{Wstęp}
+    \subsection{Po co używać trybu matematycznego?}
+\begin{frame}{Dlaczego warto}
+    \begin{columns}
+    \column{0.5\linewidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{Feynmann_phd.jpg}
+            \label{fig:feynman}
+        \end{figure}
+    \column{0.5\linewidth}
+            \begin{itemize}
+            \item Aby nie pisać prac, które wyglądają tak
+            \item Szybkie i intuicyjne składanie profesjonalnych  równań
+            \item Przenoszenie wzorów z obliczeń (np. Mathematica) do dokumentów 
+            \item Powszechnie stosowany (np. we wszystkich wzorach na Wikipedii)
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+    \subsection{Tryb inline}
+\begin{frame}[fragile,c]{Jak zacząć}
+        \begin{itemize}
+            \item Załączyć pakiety:
+            {\centering \verb|\uspackage{amsmath, amsfonts, amssymb}|}
+            \item Treść równania otoczona znakami $\$\ldots\$$ \pause
+        \end{itemize}
+        
+        \begin{table}
+            \centering
+            \begin{tabular}{>{\columncolor{gray!20}}l c}
+            \verb|$(a+b)c=ab+bc$|       & $(a+b)c=ab+bc$\\
+            \verb|$( a+b )c=a b+b c$|   & $( a+b )c=a b+b c$       
+            \end{tabular}
+        \end{table}\pause
+        \begin{itemize}
+            \item Białe znaki nie wpływają na układ równania
+        \end{itemize}
+\end{frame}
+    \subsection{Podstawowy tryb blokowy}
+    
+\begin{frame}[fragile]{Tryb blokowy}
+        \begin{itemize}
+            \item Tryb matematyczny można również wywołać przez \verb|\begin{equation}|
+            \end{itemize}
+    \begin{columns}
+    \centering
+    \column{0.1\linewidth}
+    \column{0.34\linewidth}
+        \begin{verbatim}
+\begin{equation}
+    |x+3| = 7
+\end{equation}
+        \end{verbatim}
+        \begin{verbatim}
+\begin{equation*}
+    |x+3| = 7
+\end{equation*}
+        \end{verbatim}
+    \column{0.34\linewidth}
+    \begin{equation}
+        |x+3| = 7
+    \end{equation}
+    \vspace{0.8cm}
+    \begin{equation*}
+        |x+3| = 7
+    \end{equation*}
+    \column{0.1\linewidth}
+    \end{columns}
+    \begin{itemize}
+        \item W trybie blokowym równania generowane są w osobnych blokach, a nie pomiędzy tekstem
+        \pause
+        \item Uwaga -- w bloku \textbf{nie mogą znajdować się puste linie}
+    \end{itemize}
+\end{frame}
+
+\subsection{Różnice pomiędzy trybami}
+\subsection{Odwoływanie się do równań}
+\begin{frame}[fragile]{Zalety trybu blokowego}
+        \begin{columns}
+            \column{0.05\linewidth}
+            \column{0.40\linewidth}
+\begin{verbatim}
+\begin{equation}
+    \sum_{n=0}^\infty
+    \frac{1}{n!}x^n = e^x
+    \label{eq:fajny_szereg}
+\end{equation}
+\end{verbatim}
+        \column{0.40\linewidth}
+        \begin{equation}
+        \sum_{n=0}^\infty
+        \frac{1}{n!}x^n = e^x
+        \label{eq:fajny_szereg}
+        \end{equation}
+        \column{0.05\linewidth}
+        \end{columns}
+        \vspace{0.1 cm}
+        \begin{itemize}
+            \item Możliwość odwołania do równań
+        \end{itemize}
+        
+        \begin{columns}
+        \column{0.5\linewidth}
+\begin{verbatim}
+Fajny szereg pokazano 
+w rów. \eqref{eq:fajny_szereg}
+\end{verbatim}
+        \column{0.5\linewidth}
+        Fajny szereg pokazano w rów. \eqref{eq:fajny_szereg}
+        \end{columns}
+        \begin{itemize}
+            \item Więcej miejsca na wzory, lepsze pozycjonowanie indeksów (w inline mamy $\sum_{n=0}^\infty$)
+        \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile=singleslide]
+    \frametitle{Ćwiczenie \showmycounter \ - pierwsze równanie}
+    Zaimportuj do dokumentu pakiety amsmath, amsfonts, amssymb. Zapisz poniższe równania, jedno w trybie inline (\verb|$ treść równania $|) a drugie w blokowym (\verb|\begin{equation} ... \end{equation}|). Podpisz równanie \eqref{rów:distributivity} w tekście poniżej wraz z odwołaniem.
+    
+    \begin{examples}
+        \begin{equation*}
+            |x+1| + |x-1| < 7
+        \end{equation*}
+
+        \begin{equation}
+            (a + b) c = ac + bc
+            \label{rów:distributivity}
+        \end{equation}
+    \end{examples}
+\end{frame}
+
+\begin{frame}[fragile=singleslide]{Ćwiczenie \arabic{cwiczenia} - rozwiązanie}
+    \begin{columns}
+        \column{0.1\linewidth}
+        \column{0.3\linewidth}
+    \begin{examples}
+\begin{verbatim}
+$|x+1| + |x-1| < 7$
+\end{verbatim}
+    \end{examples}
+    \begin{examples}
+\begin{verbatim}
+\begin{equation}
+(a + b) c = ac + bc
+\label{eq:moje_pierwsze_rownanie}
+\end{equation}
+\end{verbatim}
+    \end{examples}
+        \column{0.3\linewidth}
+    \end{columns}
+
+\end{frame}
+
+\section{Podstawy}
+    \subsection{Indeksy}
+\begin{frame}[fragile]{Indeksy}
+        \begin{itemize}
+            \item Po każdym wyrażeniu (znaku) można wprowadzić osobno górny i dolny indeks
+        \end{itemize}
+        \begin{columns}[onlytextwidth, c]
+            \centering
+            \column{.5\linewidth}
+                \centering
+                \verb|[wyrażenie]^| \verb|[górny indeks]| \verb|_[dolny indeks]| 
+            \column{.5\linewidth}
+                \centering
+                \begin{equation*}
+                    [\textoperatorname{wyrażenie}]^{[\textoperatorname{górny indeks}]}_{[\textoperatorname{dolny indeks}]}
+                \end{equation*}
+        \end{columns}
+        \vspace{0.5cm}
+        \pause
+
+        \begin{columns}
+            \centering
+            \column{.5\linewidth}
+                \Large
+                \centering
+                \verb|$x_i$|
+            \column{.5\linewidth}
+                \Large
+                \centering
+                $x_i$
+        \end{columns}
+        \pause
+        \begin{columns}            
+            \column{.5\linewidth}
+                \Large
+                \centering
+                \verb|$g_i^j$|\\
+            \column{.5\linewidth}
+                \centering
+                \Large
+                $g_i^j$\\
+        \end{columns}
+        \pause
+        \begin{columns}            
+            \column{.5\linewidth}
+                \Large
+                \centering
+                \verb|$g_ij$|
+            \column{.5\linewidth}
+                \centering
+                \Large
+                $g_ij$
+        \end{columns}
+\end{frame}
+
+\subsection{Grupy znaków i indeksy zagnieżdzone}
+\begin{frame}[fragile]{Grupy znaków}
+    \begin{itemize}
+        \item Kilka znaków otoczonych nawiasami klamrowymi \verb|{ij}|
+        \item Grupa traktowana jest jako jeden znak
+    \end{itemize}
+    \pause
+    \begin{columns}
+            \centering
+            \column{.5\linewidth}
+                \centering
+                \Large
+                \verb|A_|\verb|{ij}|
+            \column{.5\linewidth}
+            \centering
+            \Large
+                $A_{ij}$
+    \end{columns}
+    \pause
+    \begin{itemize}
+        \item Grupy pozwalają na zagnieżdzone indeksy
+    \end{itemize}
+
+    \begin{columns}
+            \centering
+            \column{.5\linewidth}
+            \Large    
+                \centering
+                \verb|a_{n_i}|
+            \column{.5\linewidth}
+            \Large    
+            \centering
+                $a_{n_i}$
+    \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Ćwiczenie \showmycounter - indeksy}
+    \centering
+    \verb|[wyrażenie]^| \verb|{[górny indeks]}| \verb|_{[dolny indeks]}| 
+    
+    \begin{examples}
+        \begin{equation}
+            [T_i, T_j] = i f_{ij}{}^k T_k
+        \end{equation}
+    \end{examples}
+    \pause
+    \begin{verbatim}
+            [T_i, T_j] = i f_{ij}{}^k T_k
+    \end{verbatim}
+\end{frame}
+    \subsection{Ułamki}
+\begin{frame}[fragile]{Ułamki}
+    \begin{itemize}
+        \item Składnia
+    \end{itemize}
+    \begin{columns}[onlytextwidth,c]
+        \column{0.5\textwidth}
+            \centering
+            \verb|\frac{licznik}{mianownik}|
+        \column{0.5\textwidth}
+            \centering
+            \begin{equation*}
+                \frac{licznik}{mianownik}
+            \end{equation*}
+    \end{columns}
+    \begin{itemize}
+        \item Ułamki piętrowe - do licznika/mianownika należy wstawić ułamek jako grupę znaków
+    \end{itemize}
+\end{frame}
+    
+    \subsection{Nawiasy}
+
+\begin{frame}[fragile]{Nawiasy}
+        \begin{itemize}
+        \item Nawiasy - automatyczne dostosowanie wielkości
+    \end{itemize}
+        \centering
+        \verb|\left( ... \right)|
+
+    \begin{itemize}
+    \item Możliwość zmiany typu nawiasu przez zamianę znaku \verb|'('| 
+    
+
+    \begin{columns}
+        \column{0.5\linewidth}
+            \centering
+            \verb|\left[ ... \right]|
+        \column{0.5\linewidth}
+            \begin{equation*}
+                \left[ \frac{0}{\infty}\right]
+            \end{equation*}
+    \end{columns}
+    
+    \item Środowisko wymaga zawsze domknięcia nawiasów. Jeżeli nie chcemy tego robić, należy nawias sztucznie domknąć  - \verb|\right.|
+
+    
+    \begin{columns}
+        \column{0.5\linewidth}
+            \centering
+
+            \verb|\left{ ... \right.|
+            
+        \column{0.5\linewidth}
+            \begin{equation*}
+                \left\{ \frac{0}{\infty}\right.
+            \end{equation*}
+            
+    \end{columns}
+    \begin{columns}
+        \column{0.5\linewidth}
+            \centering
+
+            \verb|\left{ ...|
+            
+        \column{0.5\linewidth}
+            
+            \alert{unclosed begin\{equation*\} found at ...}
+    \end{columns}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Ćwiczenie \showmycounter - ułamki}
+    \centering
+    \verb|\frac{licznik}{mianownik}| 
+    
+    \begin{examples}
+        \begin{equation}
+            \frac{\frac{a}{2} + \frac{b}{2}}{2} + c\left(\frac{1}{8a}\right)
+        \end{equation}
+    \end{examples}
+    \begin{examples}
+        \begin{equation}
+            x_1 = \frac{-b -(b^2 - 4ac)^\frac{1}{2}}{2}
+        \end{equation}
+    \end{examples}
+
+\end{frame}
+
+\begin{frame}[fragile]{Ćwiczenie \arabic{cwiczenia}  - ułamki - rozwiązania}
+    
+    \begin{examples}
+        \begin{verbatim}
+            \frac{\frac{a}{2} + \frac{b}{2}}{2}
+            + c\left(\frac{1}{8a}\right)
+        \end{verbatim}
+    \end{examples}
+    \begin{examples}
+        \centering
+        \begin{verbatim}
+            x_1 = \frac{-b - 
+            (b^2 - 4ac)^\frac{1}{2}}{2}
+        \end{verbatim}
+    \end{examples}
+
+\end{frame}
+
+\section{Znaki specjalne}
+    \subsection{Znaki specjalne}
+\begin{frame}[fragile]{Znaki specjalne}
+    \begin{itemize}
+        \item Klawiatura ma tylko ileś (mało) symboli
+        \item Chcemy pisać litery greckie  - $\varepsilon, \xi, \pi$, operatory matematyczne: $\nabla, \partial, \otimes$, inne śmieszne znaczki $  \triangleq $
+        \vspace{0.25 cm}
+        \pause
+        \item Litery greckie i hebrajskie \verb|$\litera$| np:
+    \end{itemize}
+    \begin{table}
+    \centering
+    \begin{tabular}{l c}
+        \verb|\pi| & $\pi$ \\
+        \verb|\aleph| & $\aleph$ \\
+    \end{tabular}    
+    \end{table}
+    
+    
+    \pause
+    \begin{itemize}
+        \item Wyróżnienia za najlepszą nazwę:
+    \end{itemize}
+    \begin{table}
+    \centering
+    \begin{tabular}{l c}
+        \verb|\wedge|, \verb|\vee|& $\wedge$, $\vee$ \\
+        \verb|\in|, \verb|\ni| & $\in$, $\ni$ \\
+        \verb|\cap| \verb|\cup| & $\cap$ $\cup$
+    \end{tabular}    
+    \end{table}
+\end{frame}
+
+    \subsection{Akcenty, wektory}
+\begin{frame}[fragile]{Dekoratory}
+
+    \begin{itemize}
+        \item \textbf{Akcenty} - symbole, które wywołane przed wyrażeniem będą wyświetlały się nad nim
+        
+    \begin{columns}
+        
+        \column{0.3\linewidth}
+            \centering
+            \verb|\vec x| $\vec x$ 
+        \column{0.3\linewidth}
+            \centering
+            \verb|\dot \varphi | $\dot \varphi$
+        \column{0.3\linewidth}
+            \centering
+            \verb|\tilde{xy} | $\tilde {xy}$
+    \end{columns}
+
+    \item \textbf{Strzałki}
+
+    \begin{table}[]
+        \centering
+        \begin{tabular}{l l}
+             \verb|\leftarrow| & $\leftarrow$ \\
+             \verb|\Leftarrow| & $\Leftarrow$\\
+             \verb|\leftrightarrow| & $\leftrightarrow$\\
+             \verb|\Leftrightarrow| & $\Leftrightarrow$\\
+             \verb|\mapsto| & $\mapsto$
+        \end{tabular}
+        \label{tab:strzałki}
+    \end{table}
+
+    \item{\textbf{Wielokropki}}
+
+    \begin{table}[]
+        \centering
+        \begin{tabular}{l l l}
+            \verb|\cdot| & $\cdot$ & np. $\vec x \ \cdot \ \vec y$ \\
+            \verb|\ldots| & $\ldots$ & np. $ i_1, \ldots, i_s$
+        \end{tabular}
+        \label{tab:wielokropki}
+    \end{table}
+    
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Jak znaleźć nazwę znaku?}
+    \begin{columns}[onlytextwidth,c]
+        \column{0.5\linewidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=\linewidth]{Latex_math_symbols.png}
+                \label{fig:latex_math_symbols}
+            \end{figure}
+        \column{0.5\linewidth}
+            \begin{itemize}
+                \item Wyszukać \verb|LateX math symbols| i wejść w pierwsze lepsze
+                \item Strony, które rozpoznają znak na podstawie rysunku - np. \textit{detexify.kirelabs.org}
+            \end{itemize}
+            \begin{figure}
+                \centering
+                \includegraphics[width=0.9\linewidth]{Detexsify.png}
+                \label{fig:detexify}
+            \end{figure}
+    \end{columns}
+\end{frame}
+
+    \subsection{Oznaczenia funkcji}
+\begin{frame}[fragile]{Oznaczenia funkcji}
+    \begin{itemize}
+        \item Oznaczenia funkcji mają zdefiniowane symbole i należy je razciachować (slashować)
+    \end{itemize}
+    \begin{table}[0.8\linewidth]
+        \centering
+        \begin{tabular}{l l l}
+            \alert{Źle} & \verb|sin| &  $sin$\\
+            Dobrze & \verb|\sin| & $\sin$ 
+        \end{tabular}
+    \end{table}
+    \pause
+    \begin{itemize}
+        \item Przykłady zdefiniowanych oznaczeń funkcji i innych symboli wieloznakowych:
+    \end{itemize}
+    \begin{table}[]
+        \centering
+        \begin{tabular}{l l l l l l}
+        $\sin$ & \verb|\sin| &  $\exp$ & \verb|\exp|& $\max$ & \verb|\max|\\
+        $\cos$  & \verb|\cos|&  $\log$ & \verb|\log|& $\min$ & \verb|\min|\\
+        $\tan$  & \verb|\tan|&  $\lim$ & \verb|\lim|& $\limsup$ & \verb|\limsup|\\
+        $\ctg$  & \verb|\ctg|&  $\arccos$ & \verb|\arccos|& $\ker$ & \verb|\ker|\\
+        \end{tabular}
+        \label{tab:funkcje_razciachowane}
+    \end{table}
+    \pause
+    \begin{itemize}
+        \item Użycie funkcji razciachowanej w kodzie
+    \end{itemize}
+    \begin{columns}
+        \column{0.5\linewidth}
+            \centering
+            \verb|\sin (x + 2k\pi)|
+        \column{0.5\linewidth}
+        $\sin( x + 2k \pi )$ 
+    \end{columns}    
+\end{frame}
+
+\begin{frame}[fragile]{Ćwiczenie \showmycounter \ - znaki specjalne}
+    \centering
+    Wstawiane znaku - \verb|\nazwa|
+
+    Nazwy znaków - \textit{detexify.kirelabs.org}
+
+    \begin{columns}
+        \column{0.5\linewidth}
+        \begin{examples}
+            \begin{equation}
+                \varepsilon_{ijk} \varepsilon_{klm} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}
+            \end{equation}
+        \end{examples}
+        \begin{examples}
+            \begin{equation}
+                \sin ^2 (\varphi) + \cos^2 (\varphi) = 1
+            \end{equation}
+        \end{examples}
+        \column{0.5\linewidth}
+        \begin{examples}
+            \begin{equation}
+                x \times y = (x \wedge y)^*
+            \end{equation}
+        \end{examples}
+        \begin{examples}
+            \begin{equation}
+                \Lambda^\mu{}_\alpha\Lambda_\mu{}^\beta = \delta_\alpha^\beta \Rightarrow \frac{\Delta \omega^{\alpha\beta}}{\Delta \omega^{\beta\alpha}} = -1
+            \end{equation}
+        \end{examples}
+    \end{columns}
+\end{frame}
+\begin{frame}[fragile]{Ćwiczenie \arabic{cwiczenia} - znaki specjalne - rozwiązania}
+
+    \centering
+    Wstawiane znaku - \verb|\nazwa|
+
+    Graficzne wyszukiwanie znaków - \textit{detexify.kirelabs.org}
+    \begin{columns}
+    \column{0.4\linewidth}
+    \begin{examples}
+\verb|\varepsilon_{ijk}|\\ \verb|\varepsilon_{klm}| \verb|=\delta_{jl}\delta_{km}| \verb|- \delta_{kl}\delta_{jm}|
+    \end{examples}
+
+    \begin{examples}
+    \verb|\sin^2(\varphi)|\\\verb|+\cos^2(\varphi)= 1|
+    \end{examples}
+
+    \column{0.6\linewidth}
+    \begin{examples}
+        \small
+        \begin{verbatim}
+x \times y = (x \wedge y)^*
+        \end{verbatim}
+    \end{examples}
+    \begin{examples}[title]
+    \small
+    \verb|\Lambda^\mu{}_\alpha\Lambda_\mu{}^\beta|\\
+    \verb|\delta_\alpha^\beta \Rightarrow|\\
+    \verb|\frac{\Delta \omega^{\alpha\beta}}|\\
+    \verb|{\Delta \omega^{\beta\alpha}}=-1|\\
+    \end{examples}
+\end{columns}
+\end{frame}
+
+    \subsection{Znaki modyfikujące użycie indeksów -- granica, suma, całka}
+    % \subsection{Znaki śmieszne cd. -- pierwiastek, underbrace}
+\begin{frame}[fragile]{Znaki używające szczególnego indeksowania}
+    \begin{itemize}
+        \item Znak sumy, całki:
+    \end{itemize}
+    \begin{columns}[onlytextwidth,c]
+        \column{0.5\linewidth}
+            \centering
+            \verb|\int_a^b| \verb|\iiint| \verb|\oint_V|
+
+        \column{0.5\linewidth}
+            \begin{equation*}
+                \int_a^b \quad \iiint \quad \oint_V
+            \end{equation*}
+
+    \end{columns}
+    
+
+    \begin{columns}[c]
+        \column{0.5\linewidth}
+            \centering 
+            \verb|\sum _ {n=1}^{\infty} n|
+        \column{0.5\linewidth}
+            \begin{equation*}
+                \sum _ {n=1}^{\infty} n
+            \end{equation*}
+    \end{columns}
+
+    \begin{columns}[c]
+        \column{0.5\linewidth}
+            \centering 
+            \verb|\bigcup _ {n \in \mathbb{N}} K(0,n)|
+        \column{0.5\linewidth}
+            \begin{equation*}
+                \bigcup _ {n = 1}^\infty \mathrm{K}(0,n)
+            \end{equation*}
+    \end{columns}
+
+    
+    \pause
+    \begin{itemize}
+        \item Granice
+    \end{itemize}
+
+    \begin{columns}
+        \column{0.5\linewidth}
+            \centering
+            \verb|\lim{n \rightarrow \infty}}|
+        \column{0.5\linewidth}
+            \centering
+            \begin{equation*}
+                \lim_{n \rightarrow \infty}
+            \end{equation*}  
+    \end{columns}
+
+    \begin{itemize}
+        \item Pierwiastek (n - tego stopnia)
+    \end{itemize}
+    
+    \begin{columns}
+        \column{0.5\linewidth}
+            \centering
+            \verb|\sqrt[n]{x}|
+        \column{0.5\linewidth}
+            \centering
+            $\sqrt[n]{x}$  
+    \end{columns}
+\end{frame}
+\begin{frame}[fragile]{Znaki używające szczególnego indeksowania}
+    \begin{itemize}
+        \item Nawiasy klamrowe nad i pod równaniami
+    \end{itemize}
+    \begin{table}
+        \centering
+        \begin{tabular}{cc}
+            \verb|\underbrace{...}_\text{}| & $\underbrace{x+y}_\text{suma}$\\
+            \hline
+            \verb|\overbrace{...}_\text{}|  & $\overbrace{x+y}^\text{o tutaj}$
+        \end{tabular}
+    \end{table}
+\end{frame}
+\begin{frame}{Ćwiczenie \showmycounter \ - wszystkie znaki specjalne}
+
+    Graficzne wyszukiwanie znaków - \textit{detexify.kirelabs.org}
+    
+
+    \begin{examples}
+        \begin{equation}
+            e^x  = \sum_{k=0}^\infty \frac{1}{k!}x^k
+        \end{equation}
+    \end{examples}
+    
+    \begin{examples}
+        \begin{equation}
+            \gamma = \lim_{n \rightarrow \infty} \left( \sum_{k=1}^{n} \frac{1}{k} - \ln n \right) = \int_0^\infty\left(\frac{1}{|x|} - \frac{1}{x}\right)dx
+        \end{equation}
+    \end{examples}
+\end{frame}
+
+\begin{frame}[fragile]{Ćwiczenie \arabic{cwiczenia} - wszystkie znaki specjalne - rozwiązania}
+
+    \begin{examples}
+        \begin{verbatim}
+e^x  = \sum_{k=0}^\infty \frac{1}{k!}x^k
+        \end{verbatim}
+    \end{examples}
+    
+    \begin{examples}
+        \begin{verbatim}
+\gamma = 
+\lim_{n \rightarrow \infty} 
+\left( \sum_{k=1}^{n} \frac{1}{k} - \ln n \right) = 
+\int_0^\infty 
+\left(\frac{1}{|x|} - \frac{1}{x}\right)dx
+        \end{verbatim}
+    \end{examples}
+\end{frame}
+
+    \subsection{Tryb tekst, inne fonty}
+\begin{frame}[fragile]{Zrób sobie znak specjalny - fonty}
+
+    \begin{itemize}
+        \item Wybrane fonty dostępne w środowisku matematycznym:
+        \begin{tabular}{l l}
+        Kaligraficzne \verb|\mathcal{...}| & $\mathcal{A \ B \ C \ D \ E \ F \ G \ \ldots}$\\
+        Mathbb \verb|\mathbb{...}| & $\mathbb{N \ Z \ Q \ R \ C \  \ldots }$\\
+        Zmienne (domyślny tekst) \verb|\mathrm{...}| & $\mathrm{A \ B \ C \ D \ E \ F}$\\
+        Wprowadzanie tekstu \verb|\text{...}| & $\text{Tutaj działają spacje}$
+        \end{tabular}
+
+        \item Symbole, które nie są zdefiniowane
+
+        \begin{tabular}{l l l }
+             Zbiory liczbowe & \verb|\mathbb{N, R}| & $\mathbb{N, \ R}$\\
+             Funkcje własne  &  \verb|\mathrm{err}|  & $\mathrm{err}$\\
+        \end{tabular}
+        
+        \begin{equation*}
+            \Huge{dx \neq \mathrm{d}x}
+        \end{equation*}
+        
+        \item Głupi sposób pisania pochodnych
+        \begin{columns}
+            \column{0.5\linewidth}
+            \centering
+            \verb|\frac{\mathrm{d}x}{\mathrm{d}t}|
+            \verb|\frac{\partial x}{\partial t}|
+            \column{0.5\linewidth}
+                \begin{equation*}
+                    \frac{\mathrm{d}x}{\mathrm{d}t}
+                \end{equation*}
+                \begin{equation*}
+                    \frac{\partial x}{\partial t}
+                \end{equation*}
+        \end{columns}
+    \end{itemize}
+   
+\end{frame}
+
+\section{Pakiety Physics, units}
+    \subsection{Szybki i wygodny zapis pochodnych}
+    \subsection{Macierze w trymiga}
+\begin{frame}[fragile]{Jeszcze fajniejsze znaczki -- pakiet Physics}
+    \begin{itemize}
+        \item Osobny pakiet do dodania w preambule - \verb|\usepackage{physics}|
+        \item Skrócona notacja wielu operatorów 
+    \end{itemize}
+    
+    \begin{table}[]
+    \begin{tabular}{l l}
+         \verb|\dd x| & $\dd x$ \\
+         \verb|\dv{f}{x}|& $ \dv{f}{x}$\\
+         \verb|\pdv{f}{x}| & $ \pdv{f}{x}$
+    \end{tabular}
+    \end{table}
+
+    \begin{itemize}
+        \item Skrócona notacja braketów
+    \end{itemize}
+    \begin{columns}
+        \column{0.5\linewidth}
+            \centering
+            \verb|\bra{\phi}H\ket{\psi}|\\
+            \verb|\braket{\phi}{\psi}|
+        \column{0.5\linewidth}
+            $\bra{\phi}H\ket{\psi}$\\
+            $\braket{\phi}{\psi}$
+    \end{columns}
+    \begin{itemize}
+        \item Łatwe wprowadzanie macierzy - \verb|\matrixquantity|
+    \end{itemize}
+    \begin{columns}
+        \column{0.5\linewidth}
+            \centering
+            \verb|\mqty{a & b \\ c & d}|
+        \column{0.5\linewidth}
+            \begin{equation*}
+                \mqty{a & b \\ c & d}
+            \end{equation*}
+    \end{columns}
+    \begin{columns}
+        \column{0.5\linewidth}
+            \centering
+            \verb|\mqty(a & b \\ c & d)|
+        \column{0.5\linewidth}
+            \begin{equation*}
+                \mqty(a & b \\ c & d)
+            \end{equation*}
+    \end{columns}
+\end{frame}
+
+    \subsection{Jednostki do sprawozdania}
+\begin{frame}[fragile]{Zapis jednostek}
+    \begin{itemize}
+        \item Pakiet \verb|siunitx| -- automatyczne formatowanie jednostek
+        \item Może być używany zarówno w jak i poza trybem matematycznym
+    \end{itemize}
+    \begin{table}
+        \begin{tabular}{c c}
+            \verb|\qty{12.58}{\micro\meter}| & \qty{12.58}{\micro\meter} \\
+            \verb|\duration{10}| & \duration{10}\\
+            \verb|\num{.3e45}| & \num{.3e45}
+        \end{tabular}
+    \end{table}
+    \pause
+    \begin{itemize}
+        \item *Gryzie się z \verb|physics|, aby \verb|\qty| działało należy dodać do preambuły \verb|\RenewCommandCopy{\qty}{\SI}|
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Ćwiczenie \showmycounter \ - macierze i pakiet physics}
+    \begin{examples}
+        \begin{equation}
+            \det
+            \mqty(a&b\\c&d)
+            = ad - bc
+            \label{wyznacznik}
+        \end{equation}
+    \end{examples}
+    
+    \begin{examples}
+        \begin{equation}
+            \mqty(
+                \ket h _0\\
+                \ket v _0\\
+            ) = 
+            \mqty(
+                \cos \theta & -\sin \theta \\
+                \sin \theta & \cos \theta \\)
+            \mqty(
+                \ket h _\theta\\
+                \ket v _\theta\\
+            ).
+            \label{row:transformacja_fotonu_baza_zero}
+        \end{equation}
+    \end{examples}
+    
+    \begin{examples}
+        \begin{equation}
+            \ket{\psi} = \frac{1}{\sqrt{2}}(\ket{h}\ket{h}+\ket{v}\ket{v}) \in \mathcal{H\otimes H}
+        \end{equation}
+    \end{examples}
+
+\end{frame}
+\section{Formatowanie równań}
+    \subsection{Wiele równań w jednym -- multiline, align + nonumber}
+\begin{frame}[fragile]{Problemy z długimi wzorami - Split}
+    \begin{itemize}
+        \item Środowisko \verb|\begin{split}|
+        \item \textbf{Split} - pozwala na interpretację znaku nowej linii \verb|'\\'|. Obie linie wyrównane do lewej
+    \end{itemize}
+    \begin{columns}
+        \column{0.45 \linewidth}
+\begin{verbatim}
+\begin{equation}
+    \begin{split}
+        L = x_1^2 + 2x_1 x_2\\ 
+        + 3x_2x_3 +\\
+        + 7x_3 x_4 + x_4^2 +\\
+        + x_5^2
+    \end{split}
+\end{equation}
+\end{verbatim}
+        \column{0.55\linewidth}
+        \begin{equation}
+            \begin{split}
+                g(x,x) = 
+                x_1^2 + 2x_1 x_2\\ 
+                + 3x_2x_3 +\\
+                + 7x_3 x_4 + x_4^2+\\ 
+                + x_5^2
+            \end{split}
+        \end{equation}   
+    \end{columns}
+    
+\end{frame}
+\begin{frame}[fragile]{Wyrównywanie równań - równania równe i równiejsze}
+
+    \begin{itemize}
+        \item Środowisko \verb|\begin{align}| lub \verb|\begin{align*}|
+
+        \item Znak \verb|'&'| symbolizuje miejsce, w którym równania mają zostać wyrównane
+
+        \item Znak \verb|'\\'| oznacza miejsce, w którym ma nastąpić przejście do nowej linii
+
+        \item Możliwość wstawienia wielu znaków \verb|'&'| - zachowanie analogiczne do tabeli
+    \end{itemize}
+
+    \begin{columns}
+        \column{0.5\linewidth}
+        \centering
+\begin{verbatim}
+\begin{align}
+    x^2 + 10 x + 3  &= -18\\
+    x^2 + 10 x + 21  &= 0\\
+    (x + 3)(x + 7) &= 0
+\end{align}
+\end{verbatim}
+        \column{0.5\linewidth}
+            \begin{align*}
+                x^2 + 10 x + 3  &= -18 &(1)\\
+                x^2 + 10 x + 21  &= 0 &(2)\\
+                (x + 3)(x + 7) &= 0 &(3)
+            \end{align*}
+        % \column{0.3\linewidth}
+        %     \begin{equation*}
+        %         x^2 + 10 x + 3  &= -18\\
+        %         x^2 + 10 x + 21  &= 0\\
+        %         (x + 3)(x + 7) &= 0
+        %     \end{equation*}
+    \end{columns}
+    
+\end{frame}
+\begin{frame}[fragile]{Problemy z długimi wzorami - Multline}
+
+    \begin{itemize}
+        \item Środowisko \verb|\begin{multline}|
+        \item Pozwala użyć znaku nowej linii, układając kolejne linie "schodkowo". Dla dwóch linii pierwsza będzie wyrównana do lewej, a druga do prawej
+    \end{itemize}
+
+    \begin{columns}
+        \column{0.45 \linewidth}
+\begin{verbatim}
+\begin{multline*}
+ g(x,x) = 
+ x_1^2 + 2x_1 x_2\\ 
+ + 7x_3 x_4 + x_4^2 
+\end{multline*}
+\end{verbatim}
+        \column{0.55\linewidth}
+            \begin{multline*}
+                g(x,x) = x_1^2 + 2x_1 x_2\\ 
+                + 7x_3 x_4 + x_4^2 
+            \end{multline*}
+    \end{columns}
+    
+\end{frame}
+    \subsection{Klamra w równaniu}
+\begin{frame}[fragile]{Tabelki w trybie matematycznym?}
+    \begin{itemize}
+        \item Macierzy można też używać w innych kontekstach, na przykład rozpisując przypadki
+    \end{itemize}
+    \begin{columns}
+        \column{0.5\linewidth}
+
+\begin{verbatim}
+|x^2 - 1| = 
+    
+    \left\{
+    \begin{array}{l l}
+        x^2 - 1 & x \leq -1\\
+        1 - x^2 & -1 < x < 1\\
+        x^2 -1 & 1 \leq x
+    \end{array}
+    \right.
+\end{verbatim}
+        \column{0.5\linewidth}
+            \begin{equation*}
+                |x^2 - 1| = 
+                \left\{
+                \begin{array}{l l}
+                    x^2 - 1, & x \leq -1\\
+                    1 - x^2, & -1 < x < 1\\
+                    x^2 - 1, & 1 \leq x
+                \end{array}
+                \right.
+            \end{equation*}
+    \end{columns}
+
+    \begin{itemize}
+        \item Klamra - użycie tylko nawiasu otwierającego (zamknięcie \verb|\right.|)
+    \end{itemize}
+%     \begin{itemize}
+%         \item Albo podstawiając przy całkowaniu
+%     \end{itemize}
+%  \begin{columns}
+%         \column{0.5\linewidth}
+
+% \begin{verbatim}
+% |x^2 - 1| = 
+    
+%     \left\{
+%     \begin{array}{l l}
+%         x^2 - 1 & x \leq -1\\
+%         1 - x^2 & -1 < x < 1\\
+%         x^2 -1 & 1 \leq x
+%     \end{array}
+%     \right.
+% \end{verbatim}
+%         \column{0.5\linewidth}
+%             \begin{equation*}
+%                 \int \frac{x}{x^2 + 1} dx = 
+%                 \left|
+%                 \begin{array}{l}
+%                     u = x^2 + 1\\
+%                     du = 2x dx
+%                 \end{array}
+%                 \right|
+%                 = \frac{1}{2} \int \frac{1}{u} du = \ln |u| + C
+%             \end{equation*}
+%     \end{columns}
+
+\end{frame}
+
+\section{Kompatybilność z innymi programami}
+    \subsection{Przenoszenie równań z Mathematicki}
+\begin{frame}[fragile]{Przenoszenie równań z programu Mathematica}
+    \begin{itemize}
+        \item Kod \LaTeX to tekst, więc można relatywnie łatwo utworzyć program, który napisze go za nas (np. w Pythonie)
+        \item Istnieją do tego gotowe funkcje -- np. \verb|TeXForm[]| w Mathematice
+    \end{itemize}
+    \centering
+    \verb|TeXForm[bigMtx]|        
+    \begin{equation*}
+    \left(  
+    \begin{array}{cc}
+    -\frac{-\frac{u v}{f_1}+u+v}{f_2}-\frac{v}{f_1}+1 & \frac{-f_2 v
+    (d+u)+f_1 \left(f_2 (d+u+v)-d (u+v)\right)+d u v}{f_1 f_2} \\
+    -\frac{f_1+f_2-u}{f_1 f_2} & \frac{-f_2 (d+u)+f_1
+    \left(f_2-d\right)+d u}{f_1 f_2} \\
+    \end{array}
+    \right)
+    \end{equation*}
+\end{frame}
+\begin{frame}[fragile]{Przenoszenie równań z programu Mathematica}
+    \begin{itemize}
+        \item Kod \LaTeX to tekst, więc można relatywnie łatwo utworzyć program, który napisze go za nas (np. w Pythonie)
+        \item Istnieją do tego gotowe funkcje -- np. \verb|TeXForm[]| w Mathematice
+    \end{itemize}
+    \centering
+    \begin{equation*}
+    \left\{\left(
+    \begin{array}{cc}
+    1 & v \\
+    0 & 1 \\
+    \end{array}
+    \right),\left(
+    \begin{array}{cc}
+    1 & 0 \\
+    -\frac{1}{f_1} & 1 \\
+    \end{array}
+    \right),\left(
+    \begin{array}{cc}
+    1 & u \\
+    0 & 1 \\
+    \end{array}
+    \right),\left(
+    \begin{array}{cc}
+    1 & 0 \\
+    -\frac{1}{f_2} & 1 \\
+    \end{array}
+    \right),\left(
+    \begin{array}{cc}
+    1 & d \\
+    0 & 1 \\
+    \end{array}
+    \right)\right\}
+    \end{equation*}
+\end{frame}
+
+\begin{frame}[fragile]{Ćwiczenie - \showmycounter \ - formatowanie równań}
+    Środowiska \verb|\begin{align}|, \verb|\begin{split}|, \verb|\begin{multline}|
+    
+    Znaki \verb|'&'| - miejsce do wyrównania (align), \verb|'\\'| - nowa linia
+
+    \begin{examples}
+        \begin{align*}
+            \mathcal{L}_\text{total} &= T - U\\
+            T &= \frac{1}{2}ml^2 \dot{\varphi} ^2 + \frac{1}{2}(M + m)\dot x^2 \\
+            U &= \underbrace{- ml\cos (\varphi)}_\text{zależne od kąta} 
+            + \frac{1}{2}mx^2\\
+            \label{}
+        \end{align*}
+    \end{examples}
+\end{frame}
+
+\begin{frame}[fragile]{Ćwiczenie - \arabic{cwiczenia} - rozwiązania}
+    Środowiska \verb|\begin{align}|, \verb|\begin{split}|, \verb|\begin{multline}|
+    
+    Znaki \verb|'&'| - miejsce do wyrównania (align), \verb|'\\'| - nowa linia
+
+    \begin{examples}
+        \begin{verbatim}
+\mathcal{L} &= T - U\\
+T &= \frac{1}{2}ml^2 \dot{\varphi} ^2 + 
+\frac{1}{2}(M + m)\dot x^2 \\
+U &= \underbrace{- ml\cos (\varphi)}
+_\text{zależne od kąta} 
++ \frac{1}{2}mx^2\\
+        \end{verbatim}
+    \end{examples}
+\end{frame}
+\section*{Dziękuję za uwagę!}
+\end{document}

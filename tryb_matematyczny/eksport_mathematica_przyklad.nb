@@ -1,0 +1,524 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     16461,        516]
+NotebookOptionsPosition[     14414,        472]
+NotebookOutlinePosition[     14863,        489]
+CellTagsIndexPosition[     14820,        486]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"prop", "[", "x_", "]"}], ":=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", "x"}], "}"}], ",", "\[IndentingNewLine]", 
+     "\t\t      ", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}], 
+  "\[IndentingNewLine]"}]], "Input",
+ CellChangeTimes->{{4.0028878131277905`*^9, 4.0028878407793036`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"a485ca5b-adb8-4c32-a51d-34d82743f34e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"MatrixForm", "[", 
+  RowBox[{"prop", "[", "v", "]"}], "]"}]], "Input",
+ CellChangeTimes->{{4.0028878516068726`*^9, 4.0028878754209456`*^9}, {
+  4.0028889110915227`*^9, 4.0028889116980953`*^9}, {4.0033246939327602`*^9, 
+  4.0033246947445455`*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"b6f595bb-8447-4747-b5cb-2dd82a28deb0"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"1", "v"},
+     {"0", "1"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{4.005360355336514*^9},
+ CellLabel->
+  "Out[2]//MatrixForm=",ExpressionUUID->"f15e99ba-2144-44c6-917b-\
+cf8a64dde8a0"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"lens", "[", "f_", "]"}], ":=", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", "0"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox["1", "f"]}], ",", "1"}], "}"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{4.0028879366412573`*^9, 4.0028879696813965`*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"8edf9d46-f961-407e-9094-f3e8e99ed2d8"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"MatrixForm", "[", 
+  RowBox[{"lens", "[", 
+   SubscriptBox["f", "1"], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{4.0028879722807474`*^9, 4.002887979510707*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"2367e848-dff1-4119-872b-78db2f523c82"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"1", "0"},
+     {
+      RowBox[{"-", 
+       FractionBox["1", 
+        SubscriptBox["f", "1"]]}], "1"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{4.0053603585716505`*^9},
+ CellLabel->
+  "Out[4]//MatrixForm=",ExpressionUUID->"1d899566-48b4-42b4-9a92-\
+e291fa12042b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"myCuteMtx", " ", "=", " ", 
+  RowBox[{"FullSimplify", "[", 
+   RowBox[{
+    RowBox[{"prop", "[", "v", "]"}], ".", 
+    RowBox[{"lens", "[", 
+     SubscriptBox["f", "1"], "]"}], ".", 
+    RowBox[{"prop", "[", "u", "]"}], ".", 
+    RowBox[{"lens", "[", 
+     SubscriptBox["f", "2"], "]"}], ".", 
+    RowBox[{"prop", "[", "d", "]"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{4.0053603770925503`*^9, 4.0053603932499022`*^9}, {
+  4.005360428729456*^9, 4.0053604342032337`*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"5024c6e9-8495-45ed-9936-369059255087"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"1", "-", 
+      FractionBox["v", 
+       SubscriptBox["f", "1"]], "-", 
+      FractionBox[
+       RowBox[{"u", "+", "v", "-", 
+        FractionBox[
+         RowBox[{"u", " ", "v"}], 
+         SubscriptBox["f", "1"]]}], 
+       SubscriptBox["f", "2"]]}], ",", 
+     FractionBox[
+      RowBox[{
+       RowBox[{"d", " ", "u", " ", "v"}], "-", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"d", "+", "u"}], ")"}], " ", "v", " ", 
+        SubscriptBox["f", "2"]}], "+", 
+       RowBox[{
+        SubscriptBox["f", "1"], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"-", "d"}], " ", 
+           RowBox[{"(", 
+            RowBox[{"u", "+", "v"}], ")"}]}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"d", "+", "u", "+", "v"}], ")"}], " ", 
+           SubscriptBox["f", "2"]}]}], ")"}]}]}], 
+      RowBox[{
+       SubscriptBox["f", "1"], " ", 
+       SubscriptBox["f", "2"]}]]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", 
+      FractionBox[
+       RowBox[{
+        RowBox[{"-", "u"}], "+", 
+        SubscriptBox["f", "1"], "+", 
+        SubscriptBox["f", "2"]}], 
+       RowBox[{
+        SubscriptBox["f", "1"], " ", 
+        SubscriptBox["f", "2"]}]]}], ",", 
+     FractionBox[
+      RowBox[{
+       RowBox[{"d", " ", "u"}], "-", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"d", "+", "u"}], ")"}], " ", 
+        SubscriptBox["f", "2"]}], "+", 
+       RowBox[{
+        SubscriptBox["f", "1"], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"-", "d"}], "+", 
+          SubscriptBox["f", "2"]}], ")"}]}]}], 
+      RowBox[{
+       SubscriptBox["f", "1"], " ", 
+       SubscriptBox["f", "2"]}]]}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{{4.005360372405821*^9, 4.005360398472401*^9}, 
+   4.0053604346648045`*^9},
+ CellLabel->"Out[9]=",ExpressionUUID->"8ead998d-8b3c-4c49-bcdc-a49785c21595"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"MatrixForm", "[", "myCuteMtx", "]"}]], "Input",
+ CellChangeTimes->{{4.00536040149509*^9, 4.0053604060088835`*^9}, {
+  4.0053604403381815`*^9, 4.0053604446113834`*^9}},
+ CellLabel->"In[10]:=",ExpressionUUID->"13ca89ab-feee-440f-b0d9-9229d7aa9551"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      RowBox[{"1", "-", 
+       FractionBox["v", 
+        SubscriptBox["f", "1"]], "-", 
+       FractionBox[
+        RowBox[{"u", "+", "v", "-", 
+         FractionBox[
+          RowBox[{"u", " ", "v"}], 
+          SubscriptBox["f", "1"]]}], 
+        SubscriptBox["f", "2"]]}], 
+      FractionBox[
+       RowBox[{
+        RowBox[{"d", " ", "u", " ", "v"}], "-", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"d", "+", "u"}], ")"}], " ", "v", " ", 
+         SubscriptBox["f", "2"]}], "+", 
+        RowBox[{
+         SubscriptBox["f", "1"], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"-", "d"}], " ", 
+            RowBox[{"(", 
+             RowBox[{"u", "+", "v"}], ")"}]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"d", "+", "u", "+", "v"}], ")"}], " ", 
+            SubscriptBox["f", "2"]}]}], ")"}]}]}], 
+       RowBox[{
+        SubscriptBox["f", "1"], " ", 
+        SubscriptBox["f", "2"]}]]},
+     {
+      RowBox[{"-", 
+       FractionBox[
+        RowBox[{
+         RowBox[{"-", "u"}], "+", 
+         SubscriptBox["f", "1"], "+", 
+         SubscriptBox["f", "2"]}], 
+        RowBox[{
+         SubscriptBox["f", "1"], " ", 
+         SubscriptBox["f", "2"]}]]}], 
+      FractionBox[
+       RowBox[{
+        RowBox[{"d", " ", "u"}], "-", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"d", "+", "u"}], ")"}], " ", 
+         SubscriptBox["f", "2"]}], "+", 
+        RowBox[{
+         SubscriptBox["f", "1"], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", "d"}], "+", 
+           SubscriptBox["f", "2"]}], ")"}]}]}], 
+       RowBox[{
+        SubscriptBox["f", "1"], " ", 
+        SubscriptBox["f", "2"]}]]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{4.0053604067770634`*^9, 4.0053604454516325`*^9},
+ CellLabel->
+  "Out[10]//MatrixForm=",ExpressionUUID->"800b7560-a84e-47a7-8007-\
+dcde25fb0ec1"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"TeXForm", "[", 
+  RowBox[{"MatrixForm", "[", "myCuteMtx", "]"}], "]"}]], "Input",
+ CellChangeTimes->{{4.00536040149509*^9, 4.0053604578798013`*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"49dcd296-c3ff-431f-a103-64a716c67f68"],
+
+Cell["\<\
+\\left(
+\\begin{array}{cc}
+ -\\frac{-\\frac{u v}{f_1}+u+v}{f_2}-\\frac{v}{f_1}+1 & \\frac{-f_2 v
+   (d+u)+f_1 \\left(f_2 (d+u+v)-d (u+v)\\right)+d u v}{f_1 f_2} \\\\
+ -\\frac{f_1+f_2-u}{f_1 f_2} & \\frac{-f_2 (d+u)+f_1
+   \\left(f_2-d\\right)+d u}{f_1 f_2} \\\\
+\\end{array}
+\\right)\
+\>", "Output",
+ CellChangeTimes->{{4.005360423659852*^9, 4.0053604583377137`*^9}},
+ CellLabel->
+  "Out[12]//TeXForm=",ExpressionUUID->"fbea04b2-cf1e-4c85-9acd-c7a6250c7898"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"MatrixForm", "[", 
+    RowBox[{"prop", "[", "v", "]"}], "]"}], ",", 
+   RowBox[{"MatrixForm", "[", 
+    RowBox[{"lens", "[", 
+     SubscriptBox["f", "1"], "]"}], "]"}], ",", 
+   RowBox[{"MatrixForm", "[", 
+    RowBox[{"prop", "[", "u", "]"}], "]"}], ",", 
+   RowBox[{"MatrixForm", "[", 
+    RowBox[{"lens", "[", 
+     SubscriptBox["f", "2"], "]"}], "]"}], ",", 
+   RowBox[{"MatrixForm", "[", 
+    RowBox[{"prop", "[", "d", "]"}], "]"}]}], "}"}]], "Input",
+ CellChangeTimes->{{4.0053607749978857`*^9, 4.0053608237753415`*^9}, {
+  4.0053608580793915`*^9, 4.005360865716217*^9}},
+ CellLabel->"In[20]:=",ExpressionUUID->"babf2fe2-8754-408f-b965-3d6fb3c27614"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   TagBox[
+    RowBox[{"(", "\[NoBreak]", GridBox[{
+       {"1", "v"},
+       {"0", "1"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}], "\[NoBreak]", ")"}],
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]], ",", 
+   TagBox[
+    RowBox[{"(", "\[NoBreak]", GridBox[{
+       {"1", "0"},
+       {
+        RowBox[{"-", 
+         FractionBox["1", 
+          SubscriptBox["f", "1"]]}], "1"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}], "\[NoBreak]", ")"}],
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]], ",", 
+   TagBox[
+    RowBox[{"(", "\[NoBreak]", GridBox[{
+       {"1", "u"},
+       {"0", "1"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}], "\[NoBreak]", ")"}],
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]], ",", 
+   TagBox[
+    RowBox[{"(", "\[NoBreak]", GridBox[{
+       {"1", "0"},
+       {
+        RowBox[{"-", 
+         FractionBox["1", 
+          SubscriptBox["f", "2"]]}], "1"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}], "\[NoBreak]", ")"}],
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]], ",", 
+   TagBox[
+    RowBox[{"(", "\[NoBreak]", GridBox[{
+       {"1", "d"},
+       {"0", "1"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}], "\[NoBreak]", ")"}],
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]]}], "}"}]], "Output",
+ CellChangeTimes->{4.005360824009016*^9, 4.005360866386655*^9},
+ CellLabel->"Out[20]=",ExpressionUUID->"24c692bc-6d4e-4f4f-8b6f-026e4e3cce65"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"TeXForm", "[", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"MatrixForm", "[", 
+     RowBox[{"prop", "[", "v", "]"}], "]"}], ",", 
+    RowBox[{"MatrixForm", "[", 
+     RowBox[{"lens", "[", 
+      SubscriptBox["f", "1"], "]"}], "]"}], ",", 
+    RowBox[{"MatrixForm", "[", 
+     RowBox[{"prop", "[", "u", "]"}], "]"}], ",", 
+    RowBox[{"MatrixForm", "[", 
+     RowBox[{"lens", "[", 
+      SubscriptBox["f", "2"], "]"}], "]"}], ",", 
+    RowBox[{"MatrixForm", "[", 
+     RowBox[{"prop", "[", "d", "]"}], "]"}]}], "}"}], "]"}]], "Input",
+ CellChangeTimes->{{4.0053608440798635`*^9, 4.0053608719935913`*^9}},
+ CellLabel->"In[21]:=",ExpressionUUID->"2a63a9cd-f12d-47ca-930c-06524c000411"],
+
+Cell["\<\
+\\left\\{\\left(
+\\begin{array}{cc}
+ 1 & v \\\\
+ 0 & 1 \\\\
+\\end{array}
+\\right),\\left(
+\\begin{array}{cc}
+ 1 & 0 \\\\
+ -\\frac{1}{f_1} & 1 \\\\
+\\end{array}
+\\right),\\left(
+\\begin{array}{cc}
+ 1 & u \\\\
+ 0 & 1 \\\\
+\\end{array}
+\\right),\\left(
+\\begin{array}{cc}
+ 1 & 0 \\\\
+ -\\frac{1}{f_2} & 1 \\\\
+\\end{array}
+\\right),\\left(
+\\begin{array}{cc}
+ 1 & d \\\\
+ 0 & 1 \\\\
+\\end{array}
+\\right)\\right\\}\
+\>", "Output",
+ CellChangeTimes->{{4.0053608470126047`*^9, 4.0053608724472313`*^9}},
+ CellLabel->
+  "Out[21]//TeXForm=",ExpressionUUID->"bcd209e9-c071-4c7c-a950-81bc8a3381b7"]
+}, Open  ]]
+},
+WindowSize->{574.8, 573.6},
+WindowMargins->{{Automatic, -4.7999999999999545`}, {Automatic, 0}},
+Magnification:>0.9 Inherited,
+FrontEndVersion->"13.3 for Microsoft Windows (64-bit) (July 24, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"b5469ba4-b130-415b-be03-532a540c0c96"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 468, 13, 60, "Input",ExpressionUUID->"a485ca5b-adb8-4c32-a51d-34d82743f34e"],
+Cell[CellGroupData[{
+Cell[1051, 37, 348, 6, 39, "Input",ExpressionUUID->"b6f595bb-8447-4747-b5cb-2dd82a28deb0"],
+Cell[1402, 45, 619, 19, 55, "Output",ExpressionUUID->"f15e99ba-2144-44c6-917b-cf8a64dde8a0"]
+}, Open  ]],
+Cell[2036, 67, 432, 12, 43, "Input",ExpressionUUID->"8edf9d46-f961-407e-9094-f3e8e99ed2d8"],
+Cell[CellGroupData[{
+Cell[2493, 83, 263, 5, 39, "Input",ExpressionUUID->"2367e848-dff1-4119-872b-78db2f523c82"],
+Cell[2759, 90, 697, 22, 64, "Output",ExpressionUUID->"1d899566-48b4-42b4-9a92-e291fa12042b"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3493, 117, 574, 13, 39, "Input",ExpressionUUID->"5024c6e9-8495-45ed-9936-369059255087"],
+Cell[4070, 132, 1991, 65, 92, "Output",ExpressionUUID->"8ead998d-8b3c-4c49-bcdc-a49785c21595"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6098, 202, 270, 4, 39, "Input",ExpressionUUID->"13ca89ab-feee-440f-b0d9-9229d7aa9551"],
+Cell[6371, 208, 2350, 75, 84, "Output",ExpressionUUID->"800b7560-a84e-47a7-8007-dcde25fb0ec1"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8758, 288, 251, 4, 39, "Input",ExpressionUUID->"49dcd296-c3ff-431f-a103-64a716c67f68"],
+Cell[9012, 294, 468, 12, 146, "Output",ExpressionUUID->"fbea04b2-cf1e-4c85-9acd-c7a6250c7898"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9517, 311, 707, 17, 71, "Input",ExpressionUUID->"babf2fe2-8754-408f-b965-3d6fb3c27614"],
+Cell[10227, 330, 2830, 85, 52, "Output",ExpressionUUID->"24c692bc-6d4e-4f4f-8b6f-026e4e3cce65"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13094, 420, 703, 17, 71, "Input",ExpressionUUID->"2a63a9cd-f12d-47ca-930c-06524c000411"],
+Cell[13800, 439, 598, 30, 414, "Output",ExpressionUUID->"bcd209e9-c071-4c7c-a950-81bc8a3381b7"]
+}, Open  ]]
+}
+]
+*)
+
